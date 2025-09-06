@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Citizen Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="light-mode">
+  <i class="fas fa-bars sidebar-toggle-fixed" id="sidebar-toggle-btn"></i>
+
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <h1>Citizen Dashboard</h1>
+        <div class="header-icons">
+          
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <i class="fas fa-times close-sidebar" id="close-sidebar-btn"></i>
+      <h3>Menu</h3>
+    </div>
+    <ul class="sidebar-menu">
+      <li><a href="#" id="dark-mode-toggle"><i class="fas fa-moon"></i> Dark Mode</a></li>
+      <li><a href="#" id="nav-points-centre"><i class="fas fa-coins"></i> Points Centre</a></li>
+      <li><a href="#" id="nav-household"><i class="fas fa-home"></i> Household</a></li>
+      <li><a href="#" id="nav-modules"><i class="fas fa-book-open"></i> Modules</a></li>
+      <li><a href="#" id="nav-quizzes"><i class="fas fa-question-circle"></i> Quizzes</a></li>
+      <li><a href="#" id="nav-leaderboards"><i class="fas fa-trophy"></i> Leaderboards</a></li>
+      <li><a href="#" id="nav-faq"><i class="fas fa-info-circle"></i> FAQ</a></li>
+      <li><a href="#" id="nav-account"><i class="fas fa-user-circle"></i> Account Details</a></li>
+      <li><a href="#" id="nav-logout-citizen">Logout</a></li>
+    </ul>
+  </div>
+
+  <main class="container">
+    <section id="auth-section">
+      <h2>Citizen Login / Register</h2>
+      <form id="login-form">
+        <input type="email" id="email" placeholder="Email" required>
+        <input type="password" id="password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <form id="signup-form" style="display: none;">
+        <input type="text" id="username" placeholder="Username" required>
+        <input type="email" id="signup-email" placeholder="Email" required>
+        <input type="password" id="signup-password" placeholder="Password" required>
+        <button type="submit">Register</button>
+      </form>
+      <button id="toggle-auth-form">Switch to Register</button>
+    </section>
+
+    <section id="dashboard-section" style="display: none;">
+      <div id="welcome-message"></div>
+
+      <!-- Points Centre Section -->
+      <div id="points-centre-section" class="dashboard-content">
+        <h2>Points Centre</h2>
+        <div id="current-points"></div>
+        <h3>Points History</h3>
+        <div id="points-history-list"></div>
+      </div>
+
+      <!-- Household Section -->
+      <div id="household-section" class="dashboard-content" style="display: none;">
+        <h2>Household Details</h2>
+        <div id="household-info"></div>
+        <h3>Recent Collection Reports</h3>
+        <div id="household-reports-list"></div>
+        <button id="change-household-btn">Change Household</button>
+        <div id="change-household-form" style="display: none;">
+          <input type="text" id="new-household-id" placeholder="Enter New Household ID">
+          <button id="submit-change-household-btn">Submit</button>
+        </div>
+      </div>
+
+      <!-- Modules Section -->
+      <div id="modules-section" class="dashboard-content" style="display: none;">
+        <h2>Learning Modules</h2>
+        <div id="module-progress-bar">
+          <div class="progress-bar-fill" id="progress-fill"></div>
+        </div>
+        <p id="module-progress-text"></p>
+        <div id="modules-list">
+          <!-- Modules will be loaded here by JavaScript -->
+          <div class="module-item">
+            <h4>Module 1: Waste Segregation Basics</h4>
+            <p>Learn the fundamentals of waste segregation.</p>
+            <video controls src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" style="width: 100%; max-width: 400px;"></video>
+            <p>Points: 10</p>
+            <button class="complete-module-btn" data-module-id="mod1">Mark Complete</button>
+          </div>
+          <div class="module-item">
+            <h4>Module 2: Composting at Home</h4>
+            <p>Discover how to compost organic waste effectively.</p>
+            <video controls src="https://www.w3schools.com/html/movie.mp4" type="video/mp4" style="width: 100%; max-width: 400px;"></video>
+            <p>Points: 15</p>
+            <button class="complete-module-btn" data-module-id="mod2">Mark Complete</button>
+          </div>
+          <div class="module-item">
+            <h4>Module 3: Recycling Best Practices</h4>
+            <p>Master the art of recycling and reduce your environmental footprint.</p>
+            <video controls src="https://www.w3schools.com/tags/movie.mp4" type="video/mp4" style="width: 100%; max-width: 400px;"></video>
+            <p>Points: 10</p>
+            <button class="complete-module-btn" data-module-id="mod3">Mark Complete</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quizzes Section -->
+      <div id="quizzes-section" class="dashboard-content" style="display: none;">
+        <h2>Weekly Quizzes</h2>
+        <div id="quizzes-list">
+          <!-- Quizzes will be loaded here by JavaScript -->
+          <div class="quiz-item">
+            <h4>Quiz 1: Waste Segregation Knowledge</h4>
+            <p>Test your knowledge on proper waste segregation.</p>
+            <form class="quiz-form" data-quiz-id="quiz1">
+              <div class="question-item">
+                <p><strong>Question 1:</strong> Which of these items should typically be put in the recycling bin?</p>
+                <label><input type="radio" name="q1" value="A"> Food scraps</label><br>
+                <label><input type="radio" name="q1" value="B"> Glass bottles</label><br>
+                <label><input type="radio" name="q1" value="C"> Used tissues</label><br>
+                <label><input type="radio" name="q1" value="D"> Plastic bags</label><br>
+              </div>
+              <div class="question-item">
+                <p><strong>Question 2:</strong> What does composting primarily involve?</p>
+                <label><input type="radio" name="q2" value="A"> Burning waste</label><br>
+                <label><input type="radio" name="q2" value="B"> Burying plastic</label><br>
+                <label><input type="radio" name="q2" value="C"> Decomposing organic matter</label><br>
+                <label><input type="radio" name="q2" value="D"> Disposing of hazardous materials</label><br>
+              </div>
+              <button type="submit" class="submit-quiz-btn">Submit Quiz</button>
+            </form>
+            <p class="quiz-result"></p>
+          </div>
+          <div class="quiz-item">
+            <h4>Quiz 2: Composting Benefits</h4>
+            <p>Understand the advantages of home composting.</p>
+            <form class="quiz-form" data-quiz-id="quiz2">
+              <div class="question-item">
+                <p><strong>Question 1:</strong> A benefit of composting is that it:</p>
+                <label><input type="radio" name="q1" value="A"> Increases landfill waste</label><br>
+                <label><input type="radio" name="q1" value="B"> Creates nutrient-rich soil</label><br>
+                <label><input type="radio" name="q1" value="C"> Releases harmful chemicals</label><br>
+                <label><input type="radio" name="q1" value="D"> Requires no effort</label><br>
+              </div>
+              <button type="submit" class="submit-quiz-btn">Submit Quiz</button>
+            </form>
+            <p class="quiz-result"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Leaderboards Section -->
+      <div id="leaderboards-section" class="dashboard-content" style="display: none;">
+        <h2>City-wide Leaderboard</h2>
+        <div id="user-rank"></div>
+        <div id="leaderboard-table"></div>
+      </div>
+
+      <!-- FAQ Section -->
+      <div id="faq-section" class="dashboard-content" style="display: none;">
+        <h2>Frequently Asked Questions</h2>
+        <div id="faq-content">
+          <!-- FAQ items will be loaded here -->
+        </div>
+      </div>
+
+      <!-- Account Details Section -->
+      <div id="account-section" class="dashboard-content" style="display: none;">
+        <h2>Account Details</h2>
+        <div id="account-info"></div>
+      </div>
+
+      
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

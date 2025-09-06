@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Collector Verification Module</title>
+  <link rel="stylesheet" href="collector.css">
+</head>
+<body>
+  <header>
+    <h1>Collector Verification Module</h1>
+  </header>
+  <main>
+    <section id="auth-section" class="auth-section">
+      <h2 style="text-align: center;" id="form-heading">Collector Login</h2>
+      <form id="collector-login-form" class="collector-login-form">
+        <input type="email" id="collector-email" placeholder="Email" required>
+        <input type="password" id="collector-password" placeholder="Password" required>
+        <button type="submit">Login</button>
+      </form>
+      <form id="collector-signup-form" class="collector-signup-form" style="display: none;">
+        <input type="text" id="collector-signup-username" placeholder="Username" required>
+        <input type="email" id="collector-signup-email" placeholder="Email" required>
+        <input type="password" id="collector-signup-password" placeholder="Password" required>
+        <button type="submit">Register</button>
+      </form>
+      <button id="toggle-collector-auth-form" class="toggle-btn">Switch to Register</button>
+    </section>
+
+    <section id="collector-dashboard-section" style="display: none;">
+      <h2>Welcome, Collector <span id="collector-username"></span>!</h2>
+      <button id="collector-logout-btn">Logout</button>
+
+      <h3>Assigned Households</h3>
+      <div id="households-list"></div>
+
+      <h3>Recent Waste Reports (Pending)</h3>
+      <div id="recent-reports-list"></div>
+    </section>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+  <script src="collector.js"></script>
+</body>
+</html>
